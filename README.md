@@ -253,3 +253,6 @@ In non-production environments, a `stack` field is also included to aid debuggin
 - File uploads block a set of executable/script extensions and enforce a per-file size limit.
 - `.env` is git-ignored — rotate `JWT_SECRET` and your database credentials immediately if they're ever exposed (e.g. committed, screenshotted, or logged).
 
+## License
+
+This project is developed for educational and research purposes.
