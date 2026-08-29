@@ -1,0 +1,33 @@
+version: "3.8"
+
+services:
+  mongo:
+    image: mongo:7
+    container_name: taskflow-mongo
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+
+  api:
+    build: .
+    container_name: taskflow-api
+    restart: unless-stopped
+    depends_on:
+      - mongo
+    ports:
+      - "5000:5000"
+    environment:
+      NODE_ENV: development
+      PORT: 5000
+      MONGO_URI: mongodb://mongo:27017/taskflow
+      CLIENT_URL: http://localhost:3000
+      JWT_SECRET: change_this_secret_in_env_file
+      JWT_EXPIRES_IN: 7d
+      JWT_COOKIE_EXPIRES_DAYS: 7
+    volumes:
+      - ./uploads:/app/uploads
+
+volumes:
+  mongo-data:
